@@ -28,6 +28,20 @@ router.post('/request', auth, async (req, res) => {
       });
     }
 
+    // Normalize coords and rideType before validation
+    const normalizeCoords = (loc) => {
+      if (!loc || !loc.coordinates) return loc;
+      const c = loc.coordinates;
+      const latitude = typeof c.latitude === 'number' ? c.latitude : c.lat;
+      const longitude = typeof c.longitude === 'number' ? c.longitude : c.lng;
+      return { ...loc, coordinates: { latitude, longitude } };
+    };
+    if (req.body) {
+      req.body.pickupLocation = normalizeCoords(req.body.pickupLocation);
+      req.body.destination = normalizeCoords(req.body.destination);
+      if (!req.body.rideType && req.body.rideTypeId) req.body.rideType = req.body.rideTypeId;
+    }
+
     // Validate input
     const { error } = validateRideRequest(req.body);
     if (error) {
@@ -40,8 +54,16 @@ router.post('/request', auth, async (req, res) => {
     const { pickupLocation, destination, notes } = req.body;
     const rideType = req.body.rideType || req.body.rideTypeId;
 
-    // Verify ride type exists
-    const rideTypeDoc = await RideType.findById(rideType);
+    // Verify ride type exists (by id or by name)
+    let rideTypeDoc = null;
+    try {
+      rideTypeDoc = await RideType.findById(rideType);
+    } catch (e) {
+      // ignore cast error
+    }
+    if (!rideTypeDoc) {
+      rideTypeDoc = await RideType.findOne({ name: new RegExp(`^${rideType}$`, 'i') });
+    }
     if (!rideTypeDoc) {
       return res.status(400).json({
         status: 'error',
