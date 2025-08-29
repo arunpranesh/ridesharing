@@ -1,0 +1,376 @@
+/**
+ * Additional Styles for Role-Based Components
+ * Additional CSS for ride cards, driver cards, and role-specific elements
+ */
+
+/* Ride Form Styles */
+.ride-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.ride-form .form-group textarea {
+  padding: 12px 16px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.ride-form .form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Ride Cards */
+.rides-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ride-card {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.ride-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.ride-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.ride-status .status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.ride-fare {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.ride-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ride-location {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.location-label {
+  font-weight: 500;
+  color: #666;
+  min-width: 40px;
+  font-size: 0.9rem;
+}
+
+.location-address {
+  color: #333;
+  flex: 1;
+}
+
+.driver-info, .rider-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.driver-label, .rider-label {
+  font-weight: 500;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.driver-name, .rider-name {
+  color: #333;
+  font-weight: 500;
+}
+
+.rider-phone {
+  color: #667eea;
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
+.ride-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.ride-notes {
+  padding: 0.75rem;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.notes-label {
+  font-weight: 500;
+  color: #856404;
+}
+
+.notes-text {
+  color: #856404;
+  margin-left: 0.5rem;
+}
+
+.ride-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Driver Cards */
+.drivers-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.driver-card {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.driver-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.driver-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.driver-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.driver-rating {
+  color: #ffc107;
+  font-weight: 500;
+}
+
+.vehicle-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.vehicle-details {
+  font-weight: 500;
+  color: #333;
+}
+
+.vehicle-color {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.driver-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-rides {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.availability-status {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.availability-status.available {
+  background: #d4edda;
+  color: #155724;
+}
+
+.availability-status.offline {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Availability Section */
+.availability-section {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.availability-status {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.status-indicator.available {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-indicator.offline {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.availability-controls {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.availability-toggle {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.availability-toggle.go-online {
+  background: #28a745;
+  color: white;
+}
+
+.availability-toggle.go-online:hover {
+  background: #218838;
+}
+
+.availability-toggle.go-offline {
+  background: #dc3545;
+  color: white;
+}
+
+.availability-toggle.go-offline:hover {
+  background: #c82333;
+}
+
+.availability-info {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+.availability-info p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .drivers-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .ride-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .driver-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .vehicle-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .driver-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .ride-actions {
+    justify-content: stretch;
+  }
+  
+  .ride-actions .action-button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,307 @@
+/* Enhanced Ride Options Styles - Ola-like Design */
+.ride-options-container {
+  width: 100%;
+}
+
+.ride-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ride-option-card {
+  background: white;
+  border: 2px solid #f1f3f4;
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ride-option-card:hover {
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+}
+
+.ride-option-card.selected {
+  border-color: #28a745;
+  background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+  box-shadow: 0 8px 25px rgba(40, 167, 69, 0.2);
+}
+
+/* Ride Option Header */
+.ride-option-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.ride-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ride-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ride-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.ride-description {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0;
+  font-weight: 500;
+}
+
+.ride-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.price-amount {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #28a745;
+  line-height: 1;
+}
+
+.price-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Ride Option Details */
+.ride-option-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ride-meta {
+  display: flex;
+  gap: 20px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-icon {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.meta-text {
+  font-size: 0.9rem;
+  color: #495057;
+  font-weight: 600;
+}
+
+.ride-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feature-tag {
+  background: #f8f9fa;
+  color: #495057;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid #e9ecef;
+}
+
+/* Selection Indicator */
+.selection-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #28a745;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 0 16px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.checkmark {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.selected-text {
+  font-size: 0.8rem;
+}
+
+/* Ride Options Footer */
+.ride-options-footer {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+.fare-breakdown,
+.cancellation-policy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.breakdown-icon,
+.policy-icon {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.breakdown-text,
+.policy-text {
+  font-weight: 500;
+}
+
+/* Loading State */
+.ride-options-loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .ride-option-card {
+    padding: 15px;
+    border-radius: 12px;
+  }
+  
+  .ride-option-header {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .ride-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.6rem;
+  }
+  
+  .ride-name {
+    font-size: 1.2rem;
+  }
+  
+  .price-amount {
+    font-size: 1.3rem;
+  }
+  
+  .ride-meta {
+    gap: 15px;
+  }
+  
+  .feature-tag {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+  
+  .selection-indicator {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Animation for card entrance */
+.ride-option-card {
+  animation: slideInUp 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.ride-option-card:nth-child(1) { animation-delay: 0.1s; }
+.ride-option-card:nth-child(2) { animation-delay: 0.2s; }
+.ride-option-card:nth-child(3) { animation-delay: 0.3s; }
+.ride-option-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover effects for interactive elements */
+.ride-option-card:hover .ride-icon {
+  transform: scale(1.05);
+}
+
+.ride-option-card:hover .feature-tag {
+  background: #e9ecef;
+  border-color: #dee2e6;
+}
+
+/* Focus states for accessibility */
+.ride-option-card:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+/* Selection animation */
+.ride-option-card.selected {
+  animation: selectedPulse 0.6s ease-out;
+}
+
+@keyframes selectedPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}

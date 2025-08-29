@@ -1,0 +1,277 @@
+:root {
+  /* Light theme palette */
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #ffc107;
+  --primary-600: #e0a800;
+  --primary-700: #c69500;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+html, body, #root, .App {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg), #ffffff 60%, #f7fafc);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Panels & Containers */
+.dashboard-container,
+.admin-dashboard,
+.auth-container {
+  padding: 16px;
+}
+
+/* Rider navbar (top header) - Ola-like dark with amber accents */
+.rider-dashboard .dashboard-header {
+  background: #0b0f1a;
+  border: 1px solid #111827;
+  color: #f8fafc;
+}
+.rider-dashboard .dashboard-header .logo-section .logo-icon {
+  background: #111827;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+.rider-dashboard .dashboard-header .role-chip {
+  background: #241a00;
+  color: #f59e0b;
+  border: 1px solid #7c5f00;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.rider-dashboard .logout-btn {
+  background: linear-gradient(0deg, var(--primary), var(--primary-600));
+  color: #111827;
+  border: 1px solid var(--primary-700);
+}
+
+.dashboard-header,
+.admin-header,
+.auth-card .auth-header {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+
+.dashboard-main,
+.admin-content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dashboard-sidebar,
+.admin-navigation {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+
+.dashboard-content,
+.tab-content,
+.admin-content > div,
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.tab-content {
+  padding: 16px;
+}
+
+/* Sidebar nav */
+.sidebar-nav .nav-item,
+.admin-navigation .nav-tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all .2s ease;
+  margin-bottom: 8px;
+}
+
+.sidebar-nav .nav-item:hover,
+.admin-navigation .nav-tab:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+  border-color: #cbd5e1;
+}
+
+.sidebar-nav .nav-item.active,
+.admin-navigation .nav-tab.active {
+  background: #fff8e1;
+  color: #4b5563;
+  border-color: #fde68a;
+}
+
+/* Buttons */
+.auth-button,
+.logout-btn,
+.accept-btn,
+.action-btn,
+.book-ride-btn,
+.settings-button,
+.btn-block,
+.btn-unblock,
+.btn-delete,
+.filter-btn,
+.toggle-availability-btn {
+  background: linear-gradient(0deg, var(--primary), var(--primary-600));
+  color: #111827;
+  border: 1px solid var(--primary-700);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.auth-button:hover,
+.logout-btn:hover,
+.accept-btn:hover,
+.action-btn:hover,
+.book-ride-btn:hover,
+.settings-button:hover,
+.btn-block:hover,
+.btn-unblock:hover,
+.btn-delete:hover,
+.filter-btn:hover,
+.toggle-availability-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.action-btn.success { background: linear-gradient(0deg, var(--success), #16a34a); border-color: #15803d; }
+.action-btn.danger { background: linear-gradient(0deg, var(--danger), #dc2626); border-color: #b91c1c; }
+.action-btn.primary { background: linear-gradient(0deg, var(--primary), var(--primary-600)); border-color: var(--primary-700); color: #111827; }
+
+/* Cards */
+.ride-card,
+.driver-card,
+.request-card,
+.stat-card,
+.earnings-card,
+.activity-item,
+.profile-section,
+.rides-grid .ride-card,
+.drivers-grid .driver-card,
+.requests-grid .request-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.ride-header,
+.request-header,
+.rides-header,
+.requests-header,
+.earnings-header,
+.profile-header,
+.overview-header,
+.section-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+/* Status badges */
+.status-badge,
+.ride-status,
+.driver-status,
+.status-indicator {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 600;
+  border: 1px solid #2a3b68;
+}
+
+.status-badge.requested { background: #1e293b; color: #eab308; }
+.status-badge.accepted { background: #1e293b; color: #22d3ee; }
+.status-badge.in_progress { background: #1e293b; color: #60a5fa; }
+.status-badge.completed { background: #1e293b; color: #34d399; }
+.status-badge.cancelled { background: #1e293b; color: #f87171; }
+.status-badge.rejected { background: #1e293b; color: #fbbf24; }
+
+/* Forms */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #33427a;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: #0f1836;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+  text-align: left;
+}
+
+/* Utility */
+.error-message {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.loading-spinner,
+.loading-state {
+  color: var(--muted);
+}
+
+
